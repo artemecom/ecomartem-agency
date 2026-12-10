@@ -126,7 +126,7 @@ page = f'''<!DOCTYPE html>
 <div class="cta" id="pod-klyuch">
 <h2>Или сделаем всё это за тебя</h2>
 <p>Все 11 модулей это и есть наша работа под ключ. Товары, уже проверенные на наших рекламных бюджетах, магазин, платёжки и счета на тебя, ИИ-ролики и сетка аккаунтов, куратор до продаж по договору. Процент с твоих продаж не берём.</p>
-<div class="btns"><a class="btn p" href="/magazin">Как мы делаем магазин под ключ</a><a class="btn s" href="https://t.me/m/rXUXOM_dMmZi">Бесплатный созвон со мной</a></div>
+<div class="btns"><a class="btn p" href="/magazin">Как мы делаем магазин под ключ</a><a class="btn s" href="https://t.me/m/gtDmKvKrMzk6">Бесплатный созвон со мной</a></div>
 </div>
 </main>
 <footer><div class="wrap">Артём Кайгородцев · <a href="https://t.me/ecomartem">t.me/ecomartem</a> · <a href="https://instagram.com/ecomartem">@ecomartem</a></div></footer>
