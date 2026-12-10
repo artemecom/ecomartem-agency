@@ -6,13 +6,16 @@
      В директ кладём только свой домен (правило: без ссылок на телеграм и оплату в Инсте), отсюда сразу в чат. -->
 <script>
 (function(){
-  var TG = "https://t.me/m/rXUXOM_dMmZi";
+  // 10.12: единый вход в агентство для горячих из всех источников (директ Инсты, TikTok, Threads, YouTube, сайт, бот).
+  // to=shop | curator | call: когда Артём создаст отдельные ссылки с набранным текстом, поменять только здесь.
+  var LINKS = {shop: "https://t.me/m/rXUXOM_dMmZi", curator: "https://t.me/m/rXUXOM_dMmZi", call: "https://t.me/m/rXUXOM_dMmZi"};
+  var TG = LINKS[(new URLSearchParams(location.search).get("to") || "call")] || LINKS.call;
   try {
     var q = new URLSearchParams(location.search), vid = "";
     try { vid = localStorage.getItem("eca_vid") || ""; } catch (e) {}
     if (!vid) { vid = Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4); try { localStorage.setItem("eca_vid", vid); } catch (e) {} }
     var ua = navigator.userAgent, app = /Instagram/i.test(ua) ? "ig" : /Telegram/i.test(ua) ? "tg" : "web";
-    var body = JSON.stringify({v: vid, p: "tg", s: (q.get("src") || "").slice(0, 80), a: app, m: /Mobi|Android|iPhone/i.test(ua) ? 1 : 0, ev: [{e: "tg_go", t: 0}]});
+    var body = JSON.stringify({v: vid, p: "tg", s: (q.get("src") || "").slice(0, 80), a: app, m: /Mobi|Android|iPhone/i.test(ua) ? 1 : 0, ev: [{e: "tg_go", d: (q.get("to") || "call"), t: 0}]});
     if (navigator.sendBeacon) navigator.sendBeacon("/api/t", new Blob([body], {type: "text/plain"}));
   } catch (e) {}
   setTimeout(function(){ location.replace(TG); }, 120);
